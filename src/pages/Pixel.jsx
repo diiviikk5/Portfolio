@@ -22,7 +22,7 @@ const links = {
 const hits = [
   { name: 'Last Country Standing', desc: 'Every day the world votes one country off the map.', big: '7.7M', unit: 'visits', sub: '70M views on launch tweet', href: 'https://lastcountry.social', host: 'lastcountry.social', img: '/hit-lastcountry.webp' },
   { name: 'Let Me In', desc: 'Apply to visit a country. Strangers who live there decide.', big: '2M', unit: 'users', sub: '16M views on launch tweet', subHref: 'https://x.com/divikkk1/status/2135430182140100694', href: 'https://letmeinside.pages.dev', host: 'letmeinside.pages.dev', img: '/hit-letmein.webp' },
-  { name: 'Piixpal', desc: 'My pixel component library. Every little guy on this page comes from it.', big: '116', unit: 'stars', sub: 'open source on GitHub', subHref: `${links.github}/Piixpal`, href: PIIXPAL, host: PIIXPAL.replace('https://', ''), video: '/hit-piixpal.mp4' },
+  { name: 'Piixpal', desc: 'My pixel component library. Every little guy on this page comes from it.', big: '50K', unit: 'users', big2: '116', unit2: 'stars', sub: 'open source on GitHub', subHref: `${links.github}/Piixpal`, href: PIIXPAL, host: PIIXPAL.replace('https://', ''), video: '/hit-piixpal.mp4' },
 ];
 /* hand-written notes for the repo list; the ones with a video are the roulette, in this order */
 const curated = [
@@ -173,7 +173,10 @@ function Hit({ h }) {
         <span className="hit-pic">
           {h.video ? <video ref={video} src={h.video} muted loop playsInline preload="metadata" aria-hidden="true" /> : <img src={h.img} alt="" />}
         </span>
-        <span className="hit-num"><b>{h.big}</b>{h.unit}</span>
+        <span className={`hit-num ${h.big2 ? 'hit-num--two' : ''}`}>
+          <span><b>{h.big}</b>{h.unit}</span>
+          {h.big2 && <span><b>{h.big2}</b>{h.unit2}</span>}
+        </span>
         <span className="hit-name">{h.name}<ArrowUpRight size={13} /></span>
         <span className="hit-desc">{h.desc}</span>
       </a>

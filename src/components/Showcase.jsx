@@ -6,8 +6,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react'
    behind it on springs. Drag, swipe, arrow keys, click a neighbour, or let it play through: when a clip
    ends, the stage slides on. It only holds while you're on the text and buttons, or watching a demo. */
 
-// a clip plays through once, then the next one slides in; long ones move on after this many seconds
-const MAX_SECONDS = 12;
 const spring = { type: 'spring', stiffness: 260, damping: 30, mass: .9 };
 const ease = [0.16, 1, 0.3, 1];
 
@@ -50,9 +48,9 @@ function Card({ p, d, w, run, bar, onDone, onPick, onWatch }) {
     const tick = () => {
       const v = video.current;
       if (v?.duration) {
-        const end = Math.min(v.duration, MAX_SECONDS);
+        const end = v.duration;
         if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, v.currentTime / end)})`;
-        if (v.ended || v.currentTime >= end) {
+        if (v.ended) {
           if (live.current.run) { live.current.onDone(); return; }
           v.currentTime = 0; v.play().catch(() => {});
         }

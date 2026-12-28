@@ -72,8 +72,11 @@ mark { color: var(--ink); background: none; font-weight: 600; }
 .hit-main { display: flex; flex-direction: column; flex: 1; padding-bottom: 14px; }
 .hit-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); }
 .hit-pic img, .hit-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hit-num { display: flex; align-items: baseline; gap: 8px; padding: 16px 14px 0; font-size: 12.5px; color: var(--body); }
+.hit-num { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 38px; padding: 16px 14px 0; font-size: 12.5px; color: var(--body); }
 .hit-num b { font: 400 38px/1 'GeistPixel', monospace; color: var(--ink); }
+.hit-num > span { display: inline-flex; align-items: baseline; gap: 7px; }
+.hit-num--two b { font-size: 30px; }
+.hit-num--two > span { gap: 5px; font-size: 11.5px; }
 .hit-name { display: flex; align-items: center; gap: 5px; padding: 12px 14px 0; font-size: 13px; font-weight: 600; }
 .hit-desc { padding: 6px 14px 0; font-size: 12px; line-height: 1.6; color: var(--body); }
 .hit-sub { display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-top: 2px solid var(--line); font-size: 11px; color: var(--body); }
