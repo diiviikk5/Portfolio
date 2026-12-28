@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, Linkedin, Twitter, Mail, FileText, ArrowUpRight, ArrowRight, Star, Search, Play, Copy, X, Send } from 'lucide-react';
-import { FaLinkedinIn, FaMedium } from 'react-icons/fa6';
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { loadPiixpal } from 'piixpal/load';
 import Piix from '@/lib/Piix';
 import Showcase from '@/components/Showcase';
@@ -14,7 +14,7 @@ const links = {
   github: `https://github.com/${USERNAME}`,
   linkedin: 'https://www.linkedin.com/in/divik-arora-2b091636b/',
   twitter: 'https://x.com/divikkk1',
-  medium: 'https://medium.com/@divikstudy100',
+  article: 'https://x.com/divikkk1/status/2014030171582713983',
   piixpal: PIIXPAL,
   email: 'divikstudy100@gmail.com',
   resume: '/dvkar_resume.pdf',
@@ -362,7 +362,7 @@ export default function Pixel() {
             <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.gif" alt="" /><span className="soc-cap"><Github size={13} />github</span></a>
             <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.gif" alt="" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
             <a className="px-card soc soc-logo soc-logo--in" href={links.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true" /><span className="soc-cap"><Linkedin size={13} />linkedin</span></a>
-            <a className="px-card soc soc-logo soc-logo--m" href={links.medium} target="_blank" rel="noreferrer"><FaMedium aria-hidden="true" /><span className="soc-cap"><FaMedium size={13} />medium</span></a>
+            <a className="px-card soc soc-img" href={links.article} target="_blank" rel="noreferrer" title="How to Win: Hackathons have changed, and you should too"><img src="/article-hackathons.webp" alt="" style={{ objectPosition: '90% 50%', imageRendering: 'auto' }} /><span className="soc-cap"><FileText size={13} />my article</span></a>
           </div>
           <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
         </motion.section>
