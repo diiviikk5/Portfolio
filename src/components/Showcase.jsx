@@ -6,6 +6,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react'
    behind it on springs. Drag, swipe, arrow keys, click a neighbour, or let it play through: when a clip
    ends, the stage slides on. It only holds while you're on the text and buttons, or watching a demo. */
 
+// phones get a lighter cut of each clip, and every card has a poster so nothing starts out blank
+const small = matchMedia('(max-width: 720px)').matches;
+const srcOf = v => (small ? v.replace(/^\//, '/m/') : v);
+export const posterOf = v => v.replace(/^\/(.*)\.mp4$/, '/posters/$1.webp');
+
 const spring = { type: 'spring', stiffness: 260, damping: 30, mass: .9 };
 const ease = [0.16, 1, 0.3, 1];
 
@@ -78,7 +83,7 @@ function Card({ p, d, w, run, bar, onDone, onPick, onWatch }) {
       aria-hidden={!active}
     >
       <div className="show-media">
-        <video ref={video} src={p.video} muted playsInline preload="metadata" />
+        <video ref={video} src={srcOf(p.video)} poster={posterOf(p.video)} muted playsInline preload={small && far > 1 ? 'none' : 'metadata'} />
         {active && (
           <motion.span className="show-hint" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .4, ease }}>
             <Play size={12} fill="currentColor" />watch the demo
@@ -107,6 +112,7 @@ export default function Showcase({ projects, onWatch, github, hold = false }) {
   const [seen, setSeen] = useState(false);
   const stage = useRef(null);
   const root = useRef(null);
+  const strip = useRef(null);
   const bar = useRef(null);
   const w = useCardWidth(stage);
   const reduce = useReducedMotion();
@@ -120,6 +126,12 @@ export default function Showcase({ projects, onWatch, github, hold = false }) {
     return () => io.disconnect();
   }, []);
   const run = seen && !paused && !hold && !reduce;
+
+  // keep the current tab in view on narrow screens (scrolls the strip only, never the page)
+  useEffect(() => {
+    const s = strip.current, t = s?.children[active];
+    if (s && t && s.scrollWidth > s.clientWidth) s.scrollTo({ left: t.offsetLeft - s.offsetLeft - (s.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }, [active, reduce]);
 
   const onKey = e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
@@ -171,7 +183,7 @@ export default function Showcase({ projects, onWatch, github, hold = false }) {
         </div>
       </div>
 
-      <div className="show-strip col-w" role="tablist" aria-label="Choose a project">
+      <div className="show-strip col-w" ref={strip} role="tablist" aria-label="Choose a project">
         {projects.map((proj, i) => (
           <button key={proj.name} type="button" role="tab" aria-selected={i === active} className={i === active ? 'on' : ''} onClick={() => go(i)}>
             <span>{proj.name}</span>

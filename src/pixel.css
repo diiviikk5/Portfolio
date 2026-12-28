@@ -86,20 +86,18 @@ mark { color: var(--ink); background: none; font-weight: 600; }
 .hit-desc { padding: 6px 14px 0; font-size: 12px; line-height: 1.6; color: var(--body); }
 .hit-sub { display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-top: 2px solid var(--line); font-size: 11px; color: var(--body); }
 .px a.hit-sub:hover { color: var(--ink); }
-@media (max-width: 720px) {
-  .hits { grid-template-columns: 1fr; }
-  .hit-pic { aspect-ratio: 2 / 1; }
-}
 
 /* links row: four social cards, then the stack */
 .col > section.links { margin-top: 40px; }
 .links .socials { width: auto; grid-template-columns: repeat(4, 1fr); }
 .links .stack { margin-top: 24px; }
-@media (max-width: 720px) { .links .socials { grid-template-columns: repeat(2, 1fr); } }
 
 /* buttons */
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; background: var(--card); font-size: 13px; color: var(--ink); cursor: pointer; transition: transform .12s cubic-bezier(.3, .7, .4, 1), background .15s; }
+/* `.px button` inherits the page font size; keep real buttons the same size as link buttons */
+.px button.btn { font-size: 13px; }
+.px button.chip { font-size: 12px; }
 .btn:hover { --edge: var(--ink); transform: translateY(-2px); }
 .btn:active { transform: translateY(1px); }
 .px .btn--ink { --edge: var(--ink); background: var(--ink); color: var(--bg); }
@@ -274,4 +272,70 @@ html[data-px].dark html[data-px].dark .show-media { background: var(--soft); }
 }
 @media (prefers-reduced-motion: reduce) {
   .px *, .px *::before { transition: none !important; animation: none !important; }
+}
+
+/* phones: everything below wins over the desktop rules above */
+@media (max-width: 720px) {
+  .nav { bottom: calc(14px + env(safe-area-inset-bottom)); height: 48px; }
+  .nav-links a, .nav-play { height: 40px; }
+  .nav-play { font-size: 13px; }
+  .hero { padding-top: 48px; }
+  .intro { font-size: 15px; line-height: 1.7; margin: 20px 0 26px; }
+  .intro-own { margin-top: -8px; }
+  .btn { height: 44px; }
+  .btn--icon { width: 44px; }
+
+  /* the three hits become rows, so all the numbers fit on one screen */
+  .hits { grid-template-columns: 1fr; gap: 14px; }
+  .col > section.hits { margin-top: 40px; }
+  .hit-main { display: grid; grid-template-columns: 116px 1fr; grid-template-rows: auto auto 1fr; column-gap: 14px; padding-bottom: 0; }
+  .hit-pic { grid-row: 1 / -1; aspect-ratio: auto; height: 100%; min-height: 124px; }
+  .hit-num { min-height: 0; padding: 12px 12px 0 0; justify-content: flex-start; gap: 14px; }
+  .hit-num b { font-size: 30px; }
+  .hit-num--two b { font-size: 26px; }
+  .hit-name { padding: 7px 12px 0 0; }
+  .hit-desc { padding: 4px 12px 12px 0; line-height: 1.5; }
+  .hit-sub { min-height: 40px; }
+
+  .links .socials { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .links .stack { gap: 8px; }
+
+  /* the text block keeps one height, so the page doesn't jump each time a slide changes */
+  .show-info { margin-top: 20px; }
+  .show-text { min-height: 222px; }
+  .show-meta { gap: 12px; }
+  .show-meta > .dim { width: 100%; }
+  .show-btns { gap: 10px; }
+  .show-strip { scroll-snap-type: x proximity; }
+  .show-strip button { min-height: 44px; }
+
+  /* min-width: 0 stops the scrolling chips from stretching the card past the screen */
+  .repos, .filters, .filters > * { min-width: 0; max-width: 100%; }
+  .chip:not(.chip--static) { height: 36px; }
+  .search { height: 44px; }
+  .repo-list a { min-height: 46px; grid-template-columns: auto 1fr auto auto; }
+  .repo-meta { display: flex; }
+  .repo-meta > span:not(.repo-stars) { display: none; }
+
+  /* 16px keeps iPhones from zooming in when a field is focused */
+  .search input, .form input, .form textarea { font-size: 16px; }
+  .form .btn { justify-self: stretch; justify-content: center; }
+  .foot { gap: 16px; margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .foot-links { gap: 0; }
+  .foot-links a { display: grid; place-items: center; width: 40px; height: 44px; }
+
+  .player { padding: 12px; }
+  .player-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; min-width: 0; }
+  .player-tabs button { flex: none; height: 36px; }
+  .icon-btn { width: 44px; height: 44px; flex: none; }
+}
+@media (max-width: 360px) {
+  .hero .btn { padding-inline: 10px; gap: 6px; white-space: nowrap; }
+  .show-text { min-height: 280px; }
+  .hit-main { grid-template-columns: 92px 1fr; }
+}
+/* touch screens have no hover: don't leave cards stuck in their lifted state after a tap */
+@media (hover: none) {
+  .btn:hover, .hit:hover, .soc:hover { transform: none; --edge: var(--line-2); }
+  .px .btn--ink:hover { --edge: var(--ink); }
 }

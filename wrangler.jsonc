@@ -1,9 +1,16 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "portfolio",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": true,
   // custom domains are managed in the Cloudflare dashboard
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // videos only: the worker adds the Range support that iPhones need
+    "run_worker_first": ["/*.mp4", "/m/*.mp4"]
+  }
 }

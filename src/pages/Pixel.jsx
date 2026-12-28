@@ -4,7 +4,7 @@ import { Github, Linkedin, Twitter, Mail, FileText, ArrowUpRight, ArrowRight, St
 import { FaLinkedinIn } from 'react-icons/fa6';
 import { loadPiixpal } from 'piixpal/load';
 import Piix from '@/lib/Piix';
-import Showcase from '@/components/Showcase';
+import Showcase, { posterOf } from '@/components/Showcase';
 import { PIIXPAL } from '@/lib/site';
 import '../pixel.css';
 
@@ -109,7 +109,7 @@ function Nav({ onPlay, playing }) {
         ))}
       </span>
       <i className="nav-sep" />
-      <button type="button" className={`nav-play ${playing ? 'on' : ''}`} onClick={onPlay} title="Play this page as a platformer"><Play size={11} fill="currentColor" /><span>{playing ? 'Playing' : 'Play'}</span></button>
+      <button type="button" className={`nav-play ${playing ? 'on' : ''}`} onClick={onPlay} aria-label="Play this page as a platformer" title="Play this page as a platformer"><Play size={11} fill="currentColor" /><span>{playing ? 'Playing' : 'Play'}</span></button>
     </motion.nav>
   );
 }
@@ -172,7 +172,7 @@ function Hit({ h }) {
     <article className="px-card hit">
       <a className="hit-main" href={h.href} target="_blank" rel="noreferrer">
         <span className="hit-pic">
-          {h.video ? <video ref={video} src={h.video} muted loop playsInline preload="metadata" aria-hidden="true" /> : <img src={h.img} alt="" />}
+          {h.video ? <video ref={video} src={h.video} muted loop playsInline preload="none" poster="/posters/piixpal_launch.webp" aria-hidden="true" /> : <img src={h.img} alt="" />}
         </span>
         <span className={`hit-num ${h.big2 ? 'hit-num--two' : ''}`}>
           <span><b>{h.big}</b>{h.unit}</span>
@@ -207,7 +207,7 @@ function Player({ index, setIndex }) {
               <span className="player-tabs">{work.map((w, j) => <button key={w.name} type="button" className={j === index ? 'on' : ''} onClick={() => setIndex(j)}>{w.name}</button>)}</span>
               <button type="button" className="icon-btn" onClick={() => setIndex(null)} aria-label="Close"><X size={16} /></button>
             </div>
-            <div className="player-screen"><video key={p.video} src={p.video} autoPlay muted controls playsInline /></div>
+            <div className="player-screen"><video key={p.video} src={p.video} poster={posterOf(p.video)} autoPlay muted controls playsInline /></div>
             <div className="player-meta">
               <p><b>{p.name}</b> — {p.desc} <span className="dim">{p.tag}</span></p>
               <span className="btns">
@@ -267,7 +267,7 @@ function Repos({ repos }) {
               <i className="sq" style={{ background: LANG[r.lang] || 'var(--line-2)' }} />
               <b>{r.name}</b>
               <span className="repo-desc">{r.desc || 'No description yet.'}</span>
-              <span className="repo-meta">{r.stars > 0 && <span><Star size={11} />{r.stars}</span>}{r.pushed && <span>{ago(r.pushed)}</span>}</span>
+              <span className="repo-meta">{r.stars > 0 && <span className="repo-stars"><Star size={11} />{r.stars}</span>}{r.pushed && <span>{ago(r.pushed)}</span>}</span>
               <ArrowUpRight size={13} className="repo-go" />
             </a>
           </li>
@@ -359,10 +359,10 @@ export default function Pixel() {
         {/* where to find me, and what I build with; the intro above already says who I am */}
         <motion.section id="links" className="links" aria-label="Links and stack" {...reveal}>
           <div className="socials">
-            <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.gif" alt="" /><span className="soc-cap"><Github size={13} />github</span></a>
-            <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.gif" alt="" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
+            <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.webp" alt="" loading="lazy" /><span className="soc-cap"><Github size={13} />github</span></a>
+            <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.webp" alt="" loading="lazy" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
             <a className="px-card soc soc-logo soc-logo--in" href={links.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true" /><span className="soc-cap"><Linkedin size={13} />linkedin</span></a>
-            <a className="px-card soc soc-img" href={links.article} target="_blank" rel="noreferrer" title="How to Win: Hackathons have changed, and you should too"><img src="/article-hackathons.webp" alt="" style={{ objectPosition: '90% 50%', imageRendering: 'auto' }} /><span className="soc-cap"><FileText size={13} />my article</span></a>
+            <a className="px-card soc soc-img" href={links.article} target="_blank" rel="noreferrer" title="How to Win: Hackathons have changed, and you should too"><img src="/article-hackathons.webp" alt="" loading="lazy" style={{ objectPosition: '90% 50%', imageRendering: 'auto' }} /><span className="soc-cap"><FileText size={13} />my article</span></a>
           </div>
           <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
         </motion.section>
