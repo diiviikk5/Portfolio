@@ -65,6 +65,25 @@ html[data-px] body { overflow-x: hidden; margin: 0; background: var(--bg); color
 .intro a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--ink); text-underline-offset: 4px; }
 mark { color: var(--ink); background: none; font-weight: 600; }
 
+/* hits: three cards under the intro */
+.hits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.col > section.hits { margin-top: 56px; }
+.hit { display: flex; flex-direction: column; transition: transform .15s cubic-bezier(.3, .7, .4, 1); }
+.hit:hover { --edge: var(--ink); transform: translateY(-3px); }
+.hit-main { display: flex; flex-direction: column; flex: 1; padding-bottom: 14px; }
+.hit-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); }
+.hit-pic img, .hit-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hit-num { display: flex; align-items: baseline; gap: 8px; padding: 16px 14px 0; font-size: 12.5px; color: var(--body); }
+.hit-num b { font: 400 38px/1 'GeistPixel', monospace; color: var(--ink); }
+.hit-name { display: flex; align-items: center; gap: 5px; padding: 12px 14px 0; font-size: 13px; font-weight: 600; }
+.hit-desc { padding: 6px 14px 0; font-size: 12px; line-height: 1.6; color: var(--body); }
+.hit-sub { display: flex; align-items: center; gap: 4px; padding: 10px 14px; border-top: 2px solid var(--line); font-size: 11px; color: var(--body); }
+.px a.hit-sub:hover { color: var(--ink); }
+@media (max-width: 720px) {
+  .hits { grid-template-columns: 1fr; }
+  .hit-pic { aspect-ratio: 2 / 1; }
+}
+
 /* buttons */
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; background: var(--card); font-size: 13px; color: var(--ink); cursor: pointer; transition: transform .12s cubic-bezier(.3, .7, .4, 1), background .15s; }

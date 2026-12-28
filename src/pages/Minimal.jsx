@@ -1,3 +1,4 @@
+import { PIIXPAL } from '@/lib/site';
 import React, { useEffect, useMemo, useState } from 'react';
 
 /* A minimal, text-only portfolio that is always live: your GitHub activity, streaks and latest
@@ -8,7 +9,7 @@ const TZ = 'Asia/Kolkata';
 
 const work = [
   { name: 'Drift', what: 'Screen Studio for Windows: cinematic cursor tracking and smooth auto-zoom.', stack: 'Rust · Tauri · React', href: 'https://github.com/diiviikk5/drift' },
-  { name: 'Piixpal', what: 'Pixel pals and a GPU pixel UI library for the web.', stack: 'JS · WebGL', href: 'https://piixpal.dvkk.dev' },
+  { name: 'Piixpal', what: 'Pixel pals and a GPU pixel UI library for the web.', stack: 'JS · WebGL', href: PIIXPAL },
   { name: 'Xeus', what: 'A faster, simpler playground for Solana agents, on Agent Kit and MCP.', stack: 'TS · Solana · MCP', href: 'https://github.com/diiviikk5/Xeus' },
   { name: 'OpenLVM', what: 'A testing platform for AI agents.', stack: 'Zig · Python · Next.js', href: 'https://github.com/diiviikk5/OpenLVM' },
   { name: 'Stellar v1k', what: 'GNSS satellite forecasting console, powered by ML predictions.', stack: 'React · Three.js · Python', href: 'https://stellar-wine.vercel.app/' },
@@ -183,7 +184,7 @@ export default function Minimal() {
         <h1 className="m-name"><piix-flap text={name} length="11" stagger="45" aria-label="Divik Arora"></piix-flap></h1>
         <p className="m-lede">I build things people actually use — AI agents, developer tools, and the occasional web3 experiment. Fourth semester, shipping every day.</p>
         <dl className="m-now">
-          <div><dt>now</dt><dd>building <a href="https://github.com/diiviikk5/OpenLVM" target="_blank" rel="noreferrer">OpenLVM</a> and <a href="https://piixpal.dvkk.dev" target="_blank" rel="noreferrer">Piixpal</a></dd></div>
+          <div><dt>now</dt><dd>building <a href="https://github.com/diiviikk5/OpenLVM" target="_blank" rel="noreferrer">OpenLVM</a> and <a href={PIIXPAL} target="_blank" rel="noreferrer">Piixpal</a></dd></div>
           <div><dt>last push</dt><dd>{gh.commit
             ? <><span className="m-live" aria-hidden="true" />{ago(gh.commit.at)} ago · <a href={gh.commit.url} target="_blank" rel="noreferrer">{short(gh.commit.repo)}</a> · <span className="m-dim">{gh.commit.msg}</span></>
             : <span className="m-dim">checking…</span>}</dd></div>

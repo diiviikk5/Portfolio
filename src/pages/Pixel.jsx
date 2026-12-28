@@ -4,6 +4,7 @@ import { Github, Linkedin, Twitter, Mail, FileText, ArrowUpRight, ArrowRight, St
 import { loadPiixpal } from 'piixpal/load';
 import Piix from '@/lib/Piix';
 import Showcase from '@/components/Showcase';
+import { PIIXPAL } from '@/lib/site';
 import '../pixel.css';
 
 /* ─── content ───────────────────────────────────────────────────────────────── */
@@ -13,23 +14,29 @@ const links = {
   linkedin: 'https://www.linkedin.com/in/divik-arora-2b091636b/',
   twitter: 'https://x.com/divikkk1',
   medium: 'https://medium.com/@divikstudy100',
-  piixpal: 'https://piixpal.dvkk.dev',
+  piixpal: PIIXPAL,
   email: 'divikstudy100@gmail.com',
   resume: '/dvkar_resume.pdf',
 };
-/* hand-written notes; the ones with a video are the showcase */
+/* the ones people showed up for */
+const hits = [
+  { name: 'Last Country Standing', desc: 'Every day the world votes one country off the map.', big: '7.7M', unit: 'visits', sub: '70M views on launch tweet', href: 'https://lastcountry.social', host: 'lastcountry.social', img: '/hit-lastcountry.webp' },
+  { name: 'Let Me In', desc: 'Apply to visit a country. Strangers who live there decide.', big: '2M', unit: 'users', sub: '16M views on launch tweet', subHref: 'https://x.com/divikkk1/status/2135430182140100694', href: 'https://letmeinside.pages.dev', host: 'letmeinside.pages.dev', img: '/hit-letmein.webp' },
+  { name: 'Piixpal', desc: 'My pixel component library. Every little guy on this page comes from it.', big: '116', unit: 'stars', sub: 'open source on GitHub', subHref: `${links.github}/Piixpal`, href: PIIXPAL, host: PIIXPAL.replace('https://', ''), video: '/hit-piixpal.mp4' },
+];
+/* hand-written notes for the repo list; the ones with a video are the roulette, in this order */
 const curated = [
-  { name: 'Drift', desc: 'Windows alternative to Screen Studio with cinematic cursor tracking and smooth zooms.', tag: 'Rust · Tauri · React', video: '/drift-showcase-1777051239342.mp4', repo: 'drift', tint: 'lime' },
+  { name: 'Larp', desc: 'A local-first agentic harness. A lead agent hands work to specialists, asks before it acts, and comes back with proof.', tag: 'TypeScript · Electron · React', video: '/larp_demo.mp4', repo: 'Larp', link: 'https://larp-seven.vercel.app', tint: 'coral' },
   { name: 'Xeus', desc: 'A playground for Solana agents: faster and easier, built on the Agent Kit and the Solana.new MCP.', tag: 'TS · Solana · MCP', video: '/xeuz_demo.mp4', repo: 'Xeus', tint: 'lilac' },
   { name: 'OpenLVM', desc: 'Advanced agent testing platform, in progress.', tag: 'Zig · Python · Next.js', video: '/openlvm_demo.mp4', repo: 'OpenLVM', tint: 'coral' },
-  { name: 'Stellar v1k', desc: 'GNSS satellite forecasting console powered by ML predictions.', tag: 'React · Three.js · Python', video: '/ztellar_v1k.mp4', repo: 'stellar', link: 'https://stellar-wine.vercel.app/', tint: 'sky' },
-  { name: 'Gladiator', desc: 'Gamified algorithm learning through interactive PvP sessions.', tag: 'React · WebSocket', video: '/gladiator_demo.mp4', repo: 'gladiator', link: 'https://gladiator-smoky.vercel.app/', tint: 'lime' },
-  { name: 'Swasthya', desc: 'Holistic wellness platform with an integrated AI symptom checker.', tag: 'React · Node · MongoDB', video: '/zwazthya_arogyam_demo.mp4', repo: 'swasthya', link: 'https://swasthya-gold.vercel.app/', tint: 'coral' },
-  { name: 'Piixpal', desc: 'Pixel characters that live on your website. The little guys on this page are all Piixpal.', tag: 'Web components', repo: 'piixpal', link: 'https://piixpal.dvkk.dev' },
-  { name: 'Nectar', desc: 'Turn content into agent skills.', tag: 'Agents', repo: 'Nectar' },
-  { name: 'gloader', desc: 'A generic attempt towards a game launcher, building a better one.', tag: 'Desktop', repo: 'gloader' },
-  { name: 'dvkcli', desc: 'Personal pocket GPT (Qwen!).', tag: 'CLI · Qwen', repo: 'dvkcli' },
-  { name: 'NextPlayGames', desc: 'I love games, so a game tracker.', tag: 'Web', repo: 'Nextplay' },
+  { name: 'Drift', desc: 'Windows alternative to Screen Studio with cinematic cursor tracking and smooth zooms.', tag: 'Rust · Tauri · React', video: '/drift-showcase-1777051239342.mp4', repo: 'Drift', tint: 'lime' },
+  { name: 'Piixpal', desc: 'Pixel characters that live on your website. The little guys on this page are all Piixpal.', tag: 'Web components · WebGL', video: '/piixpal_launch.mp4', repo: 'Piixpal', link: PIIXPAL, tint: 'lime' },
+  { name: 'Stellar v1k', desc: 'GNSS satellite forecasting console powered by ML predictions.', tag: 'React · Three.js · Python', video: '/ztellar_v1k.mp4', repo: 'Stellar-v1k', link: 'https://stellar-wine.vercel.app/', tint: 'sky' },
+  { name: 'Gladiator', desc: 'Gamified algorithm learning through interactive PvP sessions.', repo: 'gladiator' },
+  { name: 'Swasthya', desc: 'Holistic wellness platform with an integrated AI symptom checker.', repo: 'Swasthya' },
+  { name: 'gloader', desc: 'A generic attempt towards a game launcher, building a better one.', repo: 'gloader' },
+  { name: 'dvkcli', desc: 'Personal pocket GPT (Qwen!).', repo: 'dvkcli' },
+  { name: 'NextPlayGames', desc: 'I love games, so a game tracker.', repo: 'Nextplay' },
 ];
 const work = curated.filter(c => c.video);
 const byRepo = Object.fromEntries(curated.map(c => [c.repo.toLowerCase(), c]));
@@ -147,6 +154,31 @@ function Contributions({ days }) {
         <span className="legend">less {[0, 1, 2, 3, 4].map(l => <i key={l} className={`g${l}`} />)} more</span>
       </div>
     </div>
+  );
+}
+
+/* one card per hit: a picture, the number, and the tweet or repo behind it */
+function Hit({ h }) {
+  const video = useRef(null);
+  useEffect(() => {
+    const v = video.current;
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .4 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <article className="px-card hit">
+      <a className="hit-main" href={h.href} target="_blank" rel="noreferrer">
+        <span className="hit-pic">
+          {h.video ? <video ref={video} src={h.video} muted loop playsInline preload="metadata" aria-hidden="true" /> : <img src={h.img} alt="" />}
+        </span>
+        <span className="hit-num"><b>{h.big}</b>{h.unit}</span>
+        <span className="hit-name">{h.name}<ArrowUpRight size={13} /></span>
+        <span className="hit-desc">{h.desc}</span>
+      </a>
+      {h.subHref ? <a className="hit-sub" href={h.subHref} target="_blank" rel="noreferrer">{h.sub}<ArrowUpRight size={11} /></a> : <span className="hit-sub">{h.sub}</span>}
+    </article>
   );
 }
 
@@ -297,7 +329,10 @@ export default function Pixel() {
           <h1 className="name" aria-label="Divik">
             {P ? <Piix tag="piix-type" text="DIVIK" rows="16" cell="9" color={dark ? '#f3efe6' : '#1d1b18'} shade={dark ? '#3a3631' : '#d9d4c9'} depth="2" gap="0.12" weight="800" fit /> : <span className="name-fallback">DIVIK</span>}
           </h1>
-          <motion.p className="tagline" {...up(.15)}>I like to build things people actually use</motion.p>
+          <motion.p className="intro" {...up(.15)}>
+            3rd year CS undergrad. I build products across <mark>AI</mark> and the <mark>web</mark>, and things people actually like to use.
+            Some of my projects have <mark>millions of users</mark>, and I believe that, as an individual, this is the best time to be creative.
+          </motion.p>
           <motion.div className="btns" {...up(.3)}>
             <a className="btn btn--ink" href="#work">See my work<ArrowRight size={13} /></a>
             <a className="btn" href={links.resume} target="_blank" rel="noreferrer"><FileText size={13} />Resume</a>
@@ -309,13 +344,18 @@ export default function Pixel() {
           {P && <Piix pal="bulb" at={narrow ? 1 : 0.92} length={narrow ? 34 : 100} />}
         </section>
 
+        {/* the three with an audience, straight under the intro */}
+        <motion.section className="hits" aria-label="Most used projects" {...up(.4)}>
+          {hits.map(h => <Hit key={h.name} h={h} />)}
+        </motion.section>
+
         {/* about */}
         <motion.section id="about" {...reveal}>
           <Label n="01">About me</Label>
           <div className="about">
             <div className="about-text">
               <h3 className="about-h">Hello there</h3>
-              <p>I'm <b>Divik</b>, a full-stack developer in my 5th semester. I like building in <b>AI</b>, on the web, and partially <b>Web3</b>. Right now that means <b>AI agents</b>, and I believe these days anything is possible with the tools we have at our disposal.</p>
+              <p>I'm <b>Divik</b>, a full-stack developer in the 3rd year of my CS degree. I like building in <b>AI</b>, on the web, and partially <b>Web3</b>. Right now that means <b>AI agents</b> and small games the whole internet can play at once.</p>
               <p>I also made <a href={links.piixpal} target="_blank" rel="noreferrer">Piixpal</a>, so everything that moves on this page is mine too.</p>
               <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
             </div>
