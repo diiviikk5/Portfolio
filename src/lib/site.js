@@ -1,3 +1,3 @@
-/* The domain lives here only. When dvkships.tech is live, change this one line. */
-export const DOMAIN = 'dvkk.dev';
+/* The domain lives here only (and in public/_redirects). */
+export const DOMAIN = 'dvkships.tech';
 export const PIIXPAL = `https://piixpal.${DOMAIN}`;
