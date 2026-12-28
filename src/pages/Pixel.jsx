@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, Linkedin, Twitter, Mail, FileText, ArrowUpRight, ArrowRight, Star, Search, Play, Copy, X, Send } from 'lucide-react';
+import { FaLinkedinIn, FaMedium } from 'react-icons/fa6';
 import { loadPiixpal } from 'piixpal/load';
 import Piix from '@/lib/Piix';
 import Showcase from '@/components/Showcase';
@@ -336,6 +337,9 @@ export default function Pixel() {
             3rd year CS undergrad. I build products across <mark>AI</mark> and the <mark>web</mark>, and things people actually like to use.
             Some of my projects have <mark>millions of users</mark>, and I believe that, as an individual, this is the best time to be creative.
           </motion.p>
+          <motion.p className="intro intro-own" {...up(.22)}>
+            <a href={links.piixpal} target="_blank" rel="noreferrer"><span>Everything on this page is a component from my own UI library.</span></a>
+          </motion.p>
           <motion.div className="btns" {...up(.3)}>
             <a className="btn btn--ink" href="#work">See my work<ArrowRight size={13} /></a>
             <a className="btn" href={links.resume} target="_blank" rel="noreferrer"><FileText size={13} />Resume</a>
@@ -357,8 +361,8 @@ export default function Pixel() {
           <div className="socials">
             <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.gif" alt="" /><span className="soc-cap"><Github size={13} />github</span></a>
             <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.gif" alt="" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
-            <a className="px-card soc" href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} strokeWidth={1.6} /><span>linkedin</span></a>
-            <a className="px-card soc" href={links.medium} target="_blank" rel="noreferrer"><b className="m-logo">M</b><span>medium</span></a>
+            <a className="px-card soc soc-logo soc-logo--in" href={links.linkedin} target="_blank" rel="noreferrer"><FaLinkedinIn aria-hidden="true" /><span className="soc-cap"><Linkedin size={13} />linkedin</span></a>
+            <a className="px-card soc soc-logo soc-logo--m" href={links.medium} target="_blank" rel="noreferrer"><FaMedium aria-hidden="true" /><span className="soc-cap"><FaMedium size={13} />medium</span></a>
           </div>
           <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
         </motion.section>
