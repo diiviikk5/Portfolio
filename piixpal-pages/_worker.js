@@ -6,7 +6,9 @@ const HOSTS = /piixpals?\.(?:dvkk\.dev|dvkships\.tech)|piixpal\.piixpal\.workers
 const swap = (text, host) => text.replace(HOSTS, m => (m === m.toUpperCase() ? host.toUpperCase() : host));
 // light unless the visitor picks dark with the theme switch (the original follows the device setting)
 const AUTO_DARK = "(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'white')";
-const light = text => text.replaceAll(AUTO_DARK, "'white'");
+// the "Backed by Vercel" ribbon is left out here
+const RIBBON = /<div class="backed-row[^"]*">[\s\S]*?<\/div>\s*/g;
+const tidy = text => text.replaceAll(AUTO_DARK, "'white'").replace(RIBBON, '');
 // cards and clips that have the address drawn into the picture: clean copies are kept with the portfolio
 const CLEAN = 'https://dvkships.tech/mirror';
 const REDRAWN = /^\/site\/(?:og\/[\w-]+\.jpg|launch\.mp4|pixelui-30\.mp4|pixelui-launch\.mp4)$/;
@@ -37,7 +39,7 @@ export default {
 
     if (TEXT.test(type) && res.body && request.method === 'GET') {
       for (const h of ['content-length', 'content-encoding', 'etag']) out.delete(h);
-      return new Response(light(swap(await res.text(), url.host)), { status: res.status, headers: out });
+      return new Response(tidy(swap(await res.text(), url.host)), { status: res.status, headers: out });
     }
 
     // iPhones only play video from a server that answers Range requests
