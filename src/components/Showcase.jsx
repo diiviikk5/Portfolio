@@ -3,9 +3,11 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react';
 
 /* Every project with a demo on one stage. The active one sits centred and plays; its neighbours fan out
-   behind it on springs. Drag, swipe, arrow keys, click a neighbour, or let it play through. */
+   behind it on springs. Drag, swipe, arrow keys, click a neighbour, or let it play through: when a clip
+   ends, the stage slides on. It only holds while you're on the text and buttons, or watching a demo. */
 
-const AUTOPLAY_MS = 7000;
+// a clip plays through once, then the next one slides in; long ones move on after this many seconds
+const MAX_SECONDS = 12;
 const spring = { type: 'spring', stiffness: 260, damping: 30, mass: .9 };
 const ease = [0.16, 1, 0.3, 1];
 
@@ -29,7 +31,7 @@ function useCardWidth(ref) {
   return w;
 }
 
-function Card({ p, d, w, onPick, onWatch }) {
+function Card({ p, d, w, run, bar, onDone, onPick, onWatch }) {
   const video = useRef(null);
   const active = d === 0;
   const far = Math.abs(d);
@@ -38,6 +40,28 @@ function Card({ p, d, w, onPick, onWatch }) {
     if (!v) return;
     if (active) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
   }, [active]);
+
+  // the bar follows the clip itself, so a slow connection never skips a video that hasn't played
+  const live = useRef({ run, onDone });
+  live.current = { run, onDone };
+  useEffect(() => {
+    if (!active) return;
+    let raf = 0;
+    const tick = () => {
+      const v = video.current;
+      if (v?.duration) {
+        const end = Math.min(v.duration, MAX_SECONDS);
+        if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, v.currentTime / end)})`;
+        if (v.ended || v.currentTime >= end) {
+          if (live.current.run) { live.current.onDone(); return; }
+          v.currentTime = 0; v.play().catch(() => {});
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, bar]);
 
   return (
     <motion.div
@@ -56,7 +80,7 @@ function Card({ p, d, w, onPick, onWatch }) {
       aria-hidden={!active}
     >
       <div className="show-media">
-        <video ref={video} src={p.video} muted loop playsInline preload="metadata" />
+        <video ref={video} src={p.video} muted playsInline preload="metadata" />
         {active && (
           <motion.span className="show-hint" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .4, ease }}>
             <Play size={12} fill="currentColor" />watch the demo
@@ -78,13 +102,14 @@ const Letters = ({ text }) => (
   </span>
 );
 
-export default function Showcase({ projects, onWatch, github }) {
+export default function Showcase({ projects, onWatch, github, hold = false }) {
   const n = projects.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
   const stage = useRef(null);
   const root = useRef(null);
+  const bar = useRef(null);
   const w = useCardWidth(stage);
   const reduce = useReducedMotion();
   const go = useCallback(i => setActive(((i % n) + n) % n), [n]);
@@ -96,7 +121,7 @@ export default function Showcase({ projects, onWatch, github }) {
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
-  const playing = seen && !paused && !reduce;
+  const run = seen && !paused && !hold && !reduce;
 
   const onKey = e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
@@ -104,8 +129,7 @@ export default function Showcase({ projects, onWatch, github }) {
   };
 
   return (
-    <div className="showcase" ref={root} tabIndex={0} onKeyDown={onKey} aria-roledescription="carousel" aria-label="Projects"
-      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <div className="showcase" ref={root} tabIndex={0} onKeyDown={onKey} aria-roledescription="carousel" aria-label="Projects">
       <motion.div className="show-stage" ref={stage} style={{ height: Math.round(w * 10 / 16) + 14 }}
         drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} dragMomentum={false}
         onDragEnd={(e, { offset, velocity }) => {
@@ -113,11 +137,11 @@ export default function Showcase({ projects, onWatch, github }) {
           else if (offset.x > 60 || velocity.x > 450) go(active - 1);
         }}>
         {projects.map((proj, i) => (
-          <Card key={proj.name} p={proj} d={ringOffset(i, active, n)} w={w} onPick={() => go(i)} onWatch={onWatch} />
+          <Card key={proj.name} p={proj} d={ringOffset(i, active, n)} w={w} run={run} bar={bar} onDone={() => go(i + 1)} onPick={() => go(i)} onWatch={onWatch} />
         ))}
       </motion.div>
 
-      <div className="show-info col-w">
+      <div className="show-info col-w" onPointerEnter={e => e.pointerType === 'mouse' && setPaused(true)} onPointerLeave={() => setPaused(false)}>
         <div className="show-text" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div key={p.name} initial={{ opacity: 1 }} exit={{ opacity: 0, y: -8, transition: { duration: .18 } }}>
@@ -154,8 +178,7 @@ export default function Showcase({ projects, onWatch, github }) {
           <button key={proj.name} type="button" role="tab" aria-selected={i === active} className={i === active ? 'on' : ''} onClick={() => go(i)}>
             <span>{proj.name}</span>
             {i === active && (
-              <i key={active} className="show-bar" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: playing ? 'running' : 'paused' }}
-                onAnimationEnd={() => go(active + 1)} />
+              <i key={active} ref={bar} className="show-bar" />
             )}
           </button>
         ))}

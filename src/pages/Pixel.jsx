@@ -89,7 +89,7 @@ const Label = ({ n, children, right }) => (
 );
 
 function Nav({ onPlay, playing }) {
-  const items = [['About', '#about'], ['Work', '#work'], ['Activity', '#activity'], ['Contact', '#contact']];
+  const items = [['Work', '#work'], ['Activity', '#activity'], ['Contact', '#contact']];
   const [active, setActive] = useState('');
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive('#' + e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
@@ -349,46 +349,38 @@ export default function Pixel() {
           {hits.map(h => <Hit key={h.name} h={h} />)}
         </motion.section>
 
-        {/* about */}
-        <motion.section id="about" {...reveal}>
-          <Label n="01">About me</Label>
-          <div className="about">
-            <div className="about-text">
-              <h3 className="about-h">Hello there</h3>
-              <p>I'm <b>Divik</b>, a full-stack developer in the 3rd year of my CS degree. I like building in <b>AI</b>, on the web, and partially <b>Web3</b>. Right now that means <b>AI agents</b> and small games the whole internet can play at once.</p>
-              <p>I also made <a href={links.piixpal} target="_blank" rel="noreferrer">Piixpal</a>, so everything that moves on this page is mine too.</p>
-              <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
-            </div>
-            <div className="socials">
-              <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.gif" alt="" /><span className="soc-cap"><Github size={13} />github</span></a>
-              <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.gif" alt="" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
-              <a className="px-card soc" href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} strokeWidth={1.6} /><span>linkedin</span></a>
-              <a className="px-card soc" href={links.medium} target="_blank" rel="noreferrer"><b className="m-logo">M</b><span>medium</span></a>
-            </div>
+        {/* where to find me, and what I build with; the intro above already says who I am */}
+        <motion.section id="links" className="links" aria-label="Links and stack" {...reveal}>
+          <div className="socials">
+            <a className="px-card soc soc-img" href={links.github} target="_blank" rel="noreferrer"><img src="/githubpfp.gif" alt="" /><span className="soc-cap"><Github size={13} />github</span></a>
+            <a className="px-card soc soc-img" href={links.twitter} target="_blank" rel="noreferrer"><img src="/xpfp.gif" alt="" /><span className="soc-cap"><Twitter size={13} />@divikkk1</span></a>
+            <a className="px-card soc" href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} strokeWidth={1.6} /><span>linkedin</span></a>
+            <a className="px-card soc" href={links.medium} target="_blank" rel="noreferrer"><b className="m-logo">M</b><span>medium</span></a>
           </div>
+          <div className="stack">{stack.map(s => <span key={s} className="chip chip--static">{s}</span>)}</div>
         </motion.section>
 
-        {/* contributions, right under About */}
+        {/* contributions */}
         <motion.section className="contrib-sec" {...reveal}>
           <Contributions days={gh.days} />
         </motion.section>
 
         {/* selected work */}
         <section id="work">
-          <Label n="02" right={`${work.length} demos`}>Projects</Label>
-          <Showcase projects={work} github={links.github} onWatch={p => setOpen(work.indexOf(p))} />
+          <Label n="01" right={`${work.length} demos`}>Projects</Label>
+          <Showcase projects={work} hold={open != null} github={links.github} onWatch={p => setOpen(work.indexOf(p))} />
           {P && <Piix pal="lurk" on=".show-info" />}
         </section>
 
         {/* activity */}
         <motion.section id="activity" {...reveal}>
-          <Label n="03" right={gh.repos ? `${own.length} repos · ${stars} stars` : null}>Activity</Label>
+          <Label n="02" right={gh.repos ? `${own.length} repos · ${stars} stars` : null}>Activity</Label>
           <Repos repos={gh.repos} />
         </motion.section>
 
         {/* contact */}
         <motion.section id="contact" {...reveal}>
-          <Label n="04">Say hi</Label>
+          <Label n="03">Say hi</Label>
           <div className="contact">
             <div className="contact-text">
               <h3>Let's build something.</h3>
