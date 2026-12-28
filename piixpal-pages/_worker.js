@@ -1,7 +1,9 @@
 /* piixpal.pages.dev: a mirror of the live Piixpal worker, so there is nothing to redeploy here.
    Text responses have the personal domain swapped for this one before they are sent. */
 const UPSTREAM = 'https://piixpal.dvkships.tech';
-const HOSTS = /piixpals?\.(?:dvkk\.dev|dvkships\.tech)|piixpal\.piixpal\.workers\.dev/g;
+const HOSTS = /piixpals?\.(?:dvkk\.dev|dvkships\.tech)|piixpal\.piixpal\.workers\.dev/gi;
+// the 404 page writes the address in capitals
+const swap = (text, host) => text.replace(HOSTS, m => (m === m.toUpperCase() ? host.toUpperCase() : host));
 // cards and clips that have the address drawn into the picture: clean copies are kept with the portfolio
 const CLEAN = 'https://dvkships.tech/mirror';
 const REDRAWN = /^\/site\/(?:og\/[\w-]+\.jpg|launch\.mp4|pixelui-30\.mp4|pixelui-launch\.mp4)$/;
@@ -26,13 +28,13 @@ export default {
     const out = new Headers(res.headers);
     for (const h of ['set-cookie', 'report-to', 'nel', 'alt-svc']) out.delete(h);
     for (const h of ['location', 'link', 'content-location', 'content-security-policy', 'access-control-allow-origin']) {
-      if (out.has(h)) out.set(h, out.get(h).replace(HOSTS, url.host));
+      if (out.has(h)) out.set(h, swap(out.get(h), url.host));
     }
     const type = out.get('content-type') || '';
 
     if (TEXT.test(type) && res.body && request.method === 'GET') {
       for (const h of ['content-length', 'content-encoding', 'etag']) out.delete(h);
-      return new Response((await res.text()).replace(HOSTS, url.host), { status: res.status, headers: out });
+      return new Response(swap(await res.text(), url.host), { status: res.status, headers: out });
     }
 
     // iPhones only play video from a server that answers Range requests
